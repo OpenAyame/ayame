@@ -11,6 +11,17 @@
 
 ## develop
 
+## 2026.2.5
+
+**リリース日**: 2026-12-09
+
+- [UPDATE] github.com/labstack/echo/v4 を v4.16.6 に更新する
+  - @miosakuma
+- [UPDATE] gopkg.in/ini.v1 を v1.68.0 に更新する
+  - @miosakuma
+- [FIX] go のバージョンを 1.27.5 に上げる
+  - @miosakuma
+
 ## 2026.2.4
 
 **リリース日**: 2026-11-11
