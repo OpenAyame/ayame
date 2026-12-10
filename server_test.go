@@ -162,6 +162,11 @@ func TestServerRoutesAndMetrics(t *testing.T) {
 	assert.Contains(t, body, `ayame_requests_total{code="404",host="ayame.local",method="GET",url="/missing"} 1`)
 	assert.Contains(t, body, `ayame_requests_total{code="400",host="ayame.local",method="GET",url="/signaling"} 1`)
 	assert.Contains(t, body, `ayame_request_duration_seconds_count{code="200",host="ayame.local",method="GET",url="/.ok"} 1`)
+	// 404 と 405 の JSON ボディは ayame_response_size_bytes に含める
+	assert.Contains(t, body, `ayame_response_size_bytes_sum{code="404",host="ayame.local",method="GET",url="/missing"} 24`)
+	assert.Contains(t, body, `ayame_response_size_bytes_sum{code="405",host="ayame.local",method="POST",url="/.ok"} 33`)
+	// HEAD はボディを書かない
+	assert.Contains(t, body, `ayame_response_size_bytes_sum{code="405",host="ayame.local",method="HEAD",url="/.ok"} 0`)
 	assert.Contains(t, body, `ayame_webhook_requests_total{code="204",host="hook.example",method="POST",url="/disconnect"} 1`)
 	assert.Contains(t, body, `ayame_webhook_request_duration_seconds_count{code="204",host="hook.example",method="POST",url="/disconnect"} 1`)
 	assert.Contains(t, body, `ayame_webhook_request_message_size_bytes_count{code="204",host="hook.example",method="POST",url="/disconnect"} 1`)

@@ -11,17 +11,23 @@
 
 ## develop
 
-- [CHANGE] HTTP サーバを echo から net/http に切り替える
-  - 404 と 405 の `ayame_response_size_bytes` に JSON ボディのサイズを含める
+- [CHANGE] HTTP サーバを echo から net/http に切り替え、公開 API とメトリクスの互換性を変更する
   - `Server.EchoPrometheus` を削除して `Server.StartMetrics` を追加する
   - `Metrics` の公開フィールドを削除する
-  - `KB` と `MB` を float64 の定数から型なしの整数定数に変更する
-  - メトリクスを `prometheus.DefaultRegisterer` に登録しないようにする
+  - `/metrics` は Prometheus 形式のまま維持し、メトリクスの登録先を専用の Registry に変更する
+  - グローバルの `prometheus.DefaultRegisterer` に登録された他ライブラリのメトリクスは `/metrics` に含まれなくなる
+  - 404 と 405 の `ayame_response_size_bytes` に JSON ボディのサイズを含める
+  - github.com/labstack/echo/v4 と github.com/labstack/echo-contrib への依存を削除する
   - @voluntas
 
 ### misc
 
+- [ADD] E2E テストを追加する
+  - Playwright と vite-plus を使い、CI で実行する
+  - @voluntas
 - [UPDATE] CI の staticcheck を go install で導入するように切り替える
+  - @voluntas
+- [UPDATE] actions/setup-go を v7.1.0 に上げる
   - @voluntas
 
 ## 2026.2.5

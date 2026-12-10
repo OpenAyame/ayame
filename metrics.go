@@ -12,10 +12,11 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-// KB は 1024 で、 MB は 1048576 である。サイズ系ヒストグラムの境界なので値を変えない。
+// KB と MB はサイズ系ヒストグラムの境界である。
+// 公開 API の型を変えないため float64 を維持する。
 const (
-	KB = 1 << 10
-	MB = 1 << 20
+	KB float64 = 1 << 10
+	MB float64 = 1 << 20
 
 	MetricsKey = "webhook_metrics"
 
