@@ -20,8 +20,11 @@ vp exec playwright install --with-deps chromium
 
 ```bash
 cd e2e-test
+vp check
 vp exec playwright test
 ```
+
+`vp check` は `vite.config.ts` の設定でフォーマット (oxfmt)、lint (oxlint)、型チェックをまとめて実行する。フォーマットを自動修正する場合は `vp check --fix` を使う。
 
 `playwright.config.ts` の `webServer` が次の 2 つを起動する。
 
@@ -38,14 +41,15 @@ E2E テストは GitHub Actions でのみ実行する方針とする。ローカ
 
 ## 構成
 
-| パス | 内容 |
-| --- | --- |
-| `playwright.config.ts` | Playwright 設定と `webServer` |
-| `config/e2e.ini` | E2E 用の ayame 設定 |
-| `fixtures/index.html` | テストページ |
-| `fixtures/main.js` | SDK を利用するページスクリプト |
-| `fixtures/server.mjs` | テストページと SDK を配信する静的サーバ |
-| `tests/connection.test.ts` | 2 ピア接続と bye のテスト |
+| パス                       | 内容                                    |
+| -------------------------- | --------------------------------------- |
+| `playwright.config.ts`     | Playwright 設定と `webServer`           |
+| `vite.config.ts`           | vite-plus の lint 設定                  |
+| `config/e2e.ini`           | E2E 用の ayame 設定                     |
+| `fixtures/index.html`      | テストページ                            |
+| `fixtures/main.js`         | SDK を利用するページスクリプト          |
+| `fixtures/server.mjs`      | テストページと SDK を配信する静的サーバ |
+| `tests/connection.test.ts` | 2 ピア接続と bye のテスト               |
 
 ## SDK のバージョン
 

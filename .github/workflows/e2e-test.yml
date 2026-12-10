@@ -33,11 +33,11 @@ jobs:
           working-directory: e2e-test
           node-version: "22"
           cache: true
+      - name: Check
+        run: vp check
+        working-directory: e2e-test
       - name: Install Chromium
         run: vp exec playwright install --with-deps chromium
-        working-directory: e2e-test
-      - name: Typecheck
-        run: vp exec tsc --noEmit
         working-directory: e2e-test
       - name: Run E2E tests
         run: vp exec playwright test

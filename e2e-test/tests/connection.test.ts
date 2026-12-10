@@ -19,14 +19,18 @@ test("2 ピアが接続し、切断時に bye を受け取る", async ({ browser
   await peer1.getByTestId("connect").click();
   await peer2.getByTestId("connect").click();
 
-  await expect(peer1.getByTestId("state")).toHaveAttribute("data-state", "connected", { timeout: 15_000 });
-  await expect(peer2.getByTestId("state")).toHaveAttribute("data-state", "connected", { timeout: 15_000 });
+  await expect(peer1.getByTestId("state")).toHaveAttribute("data-state", "connected", {
+    timeout: 15_000,
+  });
+  await expect(peer2.getByTestId("state")).toHaveAttribute("data-state", "connected", {
+    timeout: 15_000,
+  });
 
   // 相手の映像が届いていることを確認する。
   await expect
     .poll(
-      async () =>
-        await peer1.evaluate(() => {
+      () =>
+        peer1.evaluate(() => {
           const video = document.querySelector("#remote");
           return video instanceof HTMLVideoElement ? video.videoWidth : 0;
         }),
@@ -36,5 +40,7 @@ test("2 ピアが接続し、切断時に bye を受け取る", async ({ browser
 
   // peer1 の切断で peer2 に bye が届くことを確認する。
   await peer1.getByTestId("disconnect").click();
-  await expect(peer2.getByTestId("state")).toHaveAttribute("data-state", "bye", { timeout: 15_000 });
+  await expect(peer2.getByTestId("state")).toHaveAttribute("data-state", "bye", {
+    timeout: 15_000,
+  });
 });
