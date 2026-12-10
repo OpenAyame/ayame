@@ -1,0 +1,20 @@
+{
+  "name": "ayame-e2e-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@open-ayame/ayame-web-sdk": "2025.1.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

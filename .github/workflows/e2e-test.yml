@@ -1,0 +1,54 @@
+name: e2e-test
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-test:
+    name: e2e-test
+    # Playwright の Chromium が要求する OS 依存パッケージを apt で導入するため、
+    # ubuntu-slim ではなく ubuntu-24.04 を使う。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ./go.mod
+          cache: true
+          cache-dependency-path: ./go.sum
+      - uses: voidzero-dev/setup-vp@ca1c46663915d6c1042ae23bd39ab85718bfb0fa # v1.10.0
+        with:
+          working-directory: e2e-test
+          node-version: "22"
+          cache: true
+      - name: Install Chromium
+        run: vp exec playwright install --with-deps chromium
+        working-directory: e2e-test
+      - name: Typecheck
+        run: vp exec tsc --noEmit
+        working-directory: e2e-test
+      - name: Run E2E tests
+        run: vp exec playwright test
+        working-directory: e2e-test
+      - name: Upload Playwright artifacts
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-test-artifacts
+          path: |
+            e2e-test/playwright-report
+            e2e-test/test-results
+          if-no-files-found: ignore
+          retention-days: 7
