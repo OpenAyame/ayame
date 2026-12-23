@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ayame E2E</title>
+  </head>
+  <body>
+    <label>
+      ルーム ID
+      <input data-testid="room-id" type="text" />
+    </label>
+    <button data-testid="connect" type="button">接続</button>
+    <button data-testid="disconnect" type="button">切断</button>
+    <p data-testid="state" data-state="new">new</p>
+    <video id="remote" autoplay muted playsinline></video>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
